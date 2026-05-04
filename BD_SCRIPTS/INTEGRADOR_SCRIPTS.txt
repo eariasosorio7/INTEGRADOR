@@ -1,0 +1,163 @@
+-- =============================================
+-- SCRIPT DE CREACIÓN DE BASE DE DATOS
+-- Software de Gestión de Bitácoras Pedagógicas
+-- Oracle Database 10g Express Edition
+-- Usuario: PI20261
+-- Contraseña: PI20261
+-- =============================================
+
+-- TABLA GRUPOS
+CREATE TABLE grupos (
+    codigo      VARCHAR2(20),
+    semestre    NUMBER(1) NOT NULL,
+    CONSTRAINT pk_grupos PRIMARY KEY (codigo)
+);
+
+INSERT INTO grupos VALUES ('NINGUNO', 0);
+COMMIT;
+
+-- TABLA USUARIOS
+CREATE TABLE usuarios (
+    id_usuario      NUMBER(15),
+    nombre1         VARCHAR2(50) NOT NULL,
+    nombre2         VARCHAR2(50),
+    apellido1       VARCHAR2(50) NOT NULL,
+    apellido2       VARCHAR2(50),
+    correo          VARCHAR2(100) NOT NULL,
+    contrasena      VARCHAR2(100) NOT NULL,
+    rol             VARCHAR2(20) NOT NULL,
+    estado          VARCHAR2(20) NOT NULL,
+    fecha_registro  DATE DEFAULT SYSDATE,
+    grupo           VARCHAR2(20) NOT NULL,
+    CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario),
+    CONSTRAINT uq_correo UNIQUE (correo),
+    CONSTRAINT fk_usuario_grupo FOREIGN KEY (grupo) REFERENCES grupos(codigo),
+    CONSTRAINT chk_rol CHECK (rol IN ('ADMIN','DOCENTE','ASESOR','ESTUDIANTE')),
+    CONSTRAINT chk_estado_usuario CHECK (estado IN ('ACTIVO','INACTIVO'))
+);
+
+-- Usuario administrador inicial
+INSERT INTO usuarios VALUES (
+    1000000001, 'Admin', NULL, 'Sistema', NULL,
+    'admin@udi.edu.co', '1000000001', 'ADMIN', 'ACTIVO', SYSDATE, 'NINGUNO'
+);
+COMMIT;
+
+-- TABLA PRACTICAS
+CREATE TABLE practicas (
+    id_practica         VARCHAR2(30),
+    nivel               VARCHAR2(10) NOT NULL,
+    horas_requeridas    NUMBER(3) NOT NULL,
+    estado              VARCHAR2(20) DEFAULT 'ACTIVA',
+    codigo_grupo        VARCHAR2(20) NOT NULL,
+    CONSTRAINT pk_practicas PRIMARY KEY (id_practica),
+    CONSTRAINT fk_practica_grupo FOREIGN KEY (codigo_grupo) REFERENCES grupos(codigo),
+    CONSTRAINT chk_nivel CHECK (nivel IN ('I','II','III')),
+    CONSTRAINT chk_estado_practica CHECK (estado IN ('ACTIVA','CERRADA'))
+);
+
+-- TABLA BITACORAS
+CREATE TABLE bitacoras (
+    id_bitacora         VARCHAR2(50),
+    codigo              VARCHAR2(6) NOT NULL,
+    id_practica         VARCHAR2(30) NOT NULL,
+    fecha_limite        DATE NOT NULL,
+    estado              VARCHAR2(20) DEFAULT 'ACTIVA',
+    fortalezas          VARCHAR2(2000),
+    areas_mejora        VARCHAR2(2000),
+    comentario_final    VARCHAR2(2000),
+    calificacion        NUMBER(3,1) DEFAULT 0,
+    id_asesor           NUMBER(15),
+    CONSTRAINT pk_bitacoras PRIMARY KEY (id_bitacora),
+    CONSTRAINT uq_codigo_bitacora UNIQUE (codigo),
+    CONSTRAINT fk_bitacora_practica FOREIGN KEY (id_practica) REFERENCES practicas(id_practica),
+    CONSTRAINT fk_bitacora_asesor FOREIGN KEY (id_asesor) REFERENCES usuarios(id_usuario),
+    CONSTRAINT chk_estado_bitacora CHECK (estado IN ('ACTIVA','CERRADA'))
+);
+
+-- TABLA VISITAS
+CREATE TABLE visitas (
+    id_visita           VARCHAR2(50),
+    id_bitacora         VARCHAR2(50) NOT NULL,
+    id_estudiante       NUMBER(15),
+    numero_visita       NUMBER(2) NOT NULL,
+    fecha_visita        DATE,
+    fecha_limite        DATE NOT NULL,
+    horas_registradas   NUMBER(3) DEFAULT 0,
+    respuestas          VARCHAR2(4000),
+    estado              VARCHAR2(20) DEFAULT 'PENDIENTE',
+    ruta_plantilla      VARCHAR2(500),
+    horas_validadas     NUMBER(3) DEFAULT 0,
+    estado_validacion   VARCHAR2(20) DEFAULT 'PENDIENTE',
+    retroalimentacion   VARCHAR2(2000),
+    nota                NUMBER(3,1) DEFAULT 0,
+    CONSTRAINT pk_visitas PRIMARY KEY (id_visita),
+    CONSTRAINT fk_visita_bitacora FOREIGN KEY (id_bitacora) REFERENCES bitacoras(id_bitacora),
+    CONSTRAINT fk_visita_estudiante FOREIGN KEY (id_estudiante) REFERENCES usuarios(id_usuario),
+    CONSTRAINT chk_estado_visita CHECK (estado IN ('PENDIENTE','COMPLETADA')),
+    CONSTRAINT chk_estado_val CHECK (estado_validacion IN ('PENDIENTE','VALIDADO'))
+);
+
+-- TABLA PREGUNTAS
+CREATE TABLE preguntas (
+    id_pregunta     VARCHAR2(100),
+    id_visita       VARCHAR2(100) NOT NULL,
+    numero          NUMBER(2) NOT NULL,
+    texto           VARCHAR2(1000) NOT NULL,
+    CONSTRAINT pk_preguntas PRIMARY KEY (id_pregunta),
+    CONSTRAINT fk_pregunta_visita FOREIGN KEY (id_visita) REFERENCES visitas(id_visita)
+);
+
+-- TABLA RESPUESTAS
+CREATE TABLE respuestas (
+    id_respuesta    VARCHAR2(100),
+    id_pregunta     VARCHAR2(100) NOT NULL,
+    id_estudiante   NUMBER(15) NOT NULL,
+    respuesta       VARCHAR2(4000) NOT NULL,
+    CONSTRAINT pk_respuestas PRIMARY KEY (id_respuesta),
+    CONSTRAINT fk_resp_pregunta FOREIGN KEY (id_pregunta) REFERENCES preguntas(id_pregunta),
+    CONSTRAINT fk_resp_estudiante FOREIGN KEY (id_estudiante) REFERENCES usuarios(id_usuario)
+);
+
+-- TABLA DOCUMENTOS
+CREATE TABLE documentos (
+    id_documento    VARCHAR2(30),
+    id_estudiante   NUMBER(15) NOT NULL,
+    tipo_documento  VARCHAR2(50) NOT NULL,
+    ruta_archivo    VARCHAR2(500) NOT NULL,
+    fecha_subida    DATE DEFAULT SYSDATE,
+    estado          VARCHAR2(20) DEFAULT 'PENDIENTE',
+    CONSTRAINT pk_documentos PRIMARY KEY (id_documento),
+    CONSTRAINT fk_doc_estudiante FOREIGN KEY (id_estudiante) REFERENCES usuarios(id_usuario),
+    CONSTRAINT chk_estado_doc CHECK (estado IN ('PENDIENTE','APROBADO','RECHAZADO'))
+);
+
+-- =============================================
+-- SCRIPT DE LIMPIEZA
+-- Elimina todos los datos excepto el admin
+-- =============================================
+
+DELETE FROM respuestas;
+DELETE FROM preguntas;
+DELETE FROM visitas;
+DELETE FROM bitacoras;
+DELETE FROM documentos;
+DELETE FROM practicas;
+UPDATE usuarios SET grupo = 'NINGUNO' WHERE rol != 'ADMIN';
+DELETE FROM usuarios WHERE rol != 'ADMIN';
+DELETE FROM grupos WHERE codigo != 'NINGUNO';
+COMMIT;
+
+-- =============================================
+-- SCRIPT DE ELIMINACIÓN COMPLETA DE TABLAS
+-- Ejecutar en este orden por las FK
+-- =============================================
+
+DROP TABLE documentos;
+DROP TABLE respuestas;
+DROP TABLE preguntas;
+DROP TABLE visitas;
+DROP TABLE bitacoras;
+DROP TABLE practicas;
+DROP TABLE usuarios;
+DROP TABLE grupos;

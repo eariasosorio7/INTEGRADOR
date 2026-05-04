@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/GestionUsuarios/GestionGruposForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/GestionUsuarios/AgregarUsuariosForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/gestionPracticas/PracticaForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/MenuAdminForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/gestionPracticas/GestionPracticasForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/gestionPracticas/BitacorasForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/modelo/Bitacora.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/modelo/Visita.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/dao/BitacoraDAO.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/dao/VisitaDAO.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/gestionPracticas/VisitasForm.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/modelo/Pregunta.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/modelo/Respuesta.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/dao/PreguntaDAO.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/dao/RespuestaDAO.java</file>
+            <file>file:/C:/Users/oSEEL/OneDrive/Documentos/NetBeansProjects/P_INTEGRADOR/src/p_integrador/vista/admin/gestionPracticas/CrearBitacoraForm.java</file>
+        </group>
+    </open-files>
+</project-private>
